@@ -49,17 +49,7 @@ function Home() {
   return (
     <PageShell>
       {/* HERO */}
-      <RobotScrollAnimation
-        frameCount={90}
-        basePath="/robot-frames"
-        sectionHeight="260vh"
-        mobileSectionHeight="190vh"
-        safeTop={112}
-        mobileSafeTop={88}
-        reducedMotionFrame={75}
-        ariaLabel="RKInfinity cinematic robot animation controlled by scrolling"
-      >
-      <section className="pointer-events-auto relative h-full min-h-[100svh] overflow-hidden">
+      <section className="relative min-h-[100svh] overflow-hidden">
         {/* New Golden Circuit Background */}
         <div
           aria-hidden="true"
@@ -144,8 +134,19 @@ function Home() {
           </div>
         </div>
       </section>
-      </RobotScrollAnimation>
 
+      {/* FULL-PAGE ROBOT SCROLL EXPERIENCE — starts after hero and stays behind page content */}
+      <RobotScrollAnimation
+        frameCount={90}
+        basePath="/robot-frames"
+        flowContent
+        sectionHeight="auto"
+        safeTop={112}
+        mobileSafeTop={88}
+        reducedMotionFrame={75}
+        smoothing={0.16}
+        ariaLabel="RKInfinity robot animation controlled by scrolling through the full homepage"
+      >
       {/* FEATURES */}
       <section id="services" className="mx-auto max-w-7xl px-4 py-24">
         <ScrollReveal>
@@ -446,6 +447,7 @@ function Home() {
           </div>
         </ScrollReveal>
       </section>
+      </RobotScrollAnimation>
     </PageShell>
   );
 }
