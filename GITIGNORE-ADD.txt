@@ -1,0 +1,12 @@
+# Append these entries to your EXISTING repository .gitignore.
+# Do not replace your existing .gitignore with this snippet.
+
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/

@@ -1,0 +1,150 @@
+/*
+ * Scoped styles for <RobotScrollAnimation />.
+ * Every selector is prefixed with .robot-scroll so nothing else on the site is affected.
+ * Existing theme tokens (--background, --gold) are only READ, never redefined.
+ *
+ * Stacking: the stage creates its own stacking context at z-index 0, so the
+ * fixed Navbar (z-50), WhatsApp button / chat button (z-60) and chat panel (z-70)
+ * always render above it. Nothing here exceeds z-index 2 inside the stage.
+ */
+
+.robot-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  background: #04090a;
+  /* clip any sub-pixel overflow without creating a scroll container
+     (overflow: clip does not break position: sticky on the stage) */
+  overflow: clip;
+}
+
+.robot-scroll__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh; /* fallback */
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 0;
+  background: #04090a;
+}
+
+.robot-scroll__canvas,
+.robot-scroll__poster,
+.robot-scroll__static-img,
+.robot-scroll__vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.robot-scroll__canvas {
+  display: block;
+  z-index: 1;
+}
+
+/* Poster: initial loading image and error fallback, shown behind the canvas. */
+.robot-scroll__poster,
+.robot-scroll__static-img {
+  object-fit: contain;
+  object-position: center;
+  padding-top: var(--rs-safe-top, 96px);
+  box-sizing: border-box;
+  z-index: 0;
+  transition: opacity 0.45s ease;
+}
+
+.robot-scroll__poster[data-hidden="true"] {
+  opacity: 0;
+}
+
+/* Soft edges: fades follow the drawn image box (--rs-img-* are set from JS on resize),
+   so the 16:9 frame blends into the dark stage on any viewport. Each fade is only 4-5%
+   of the image size, which keeps it clear of the robot's head. */
+.robot-scroll__vignette {
+  z-index: 2;
+  background:
+    linear-gradient(
+      to bottom,
+      #04090a 0,
+      #04090a var(--rs-img-top, 0px),
+      transparent calc(var(--rs-img-top, 0px) + var(--rs-fade-y, 0px)),
+      transparent calc(var(--rs-img-bottom, 100%) - var(--rs-fade-y, 0px)),
+      #04090a var(--rs-img-bottom, 100%),
+      #04090a 100%
+    ),
+    linear-gradient(
+      to right,
+      #04090a 0,
+      #04090a max(0px, var(--rs-img-left, 0px)),
+      transparent calc(max(0px, var(--rs-img-left, 0px)) + var(--rs-fade-x, 0px)),
+      transparent calc(min(100%, var(--rs-img-right, 100%)) - var(--rs-fade-x, 0px)),
+      #04090a min(100%, var(--rs-img-right, 100%)),
+      #04090a 100%
+    ),
+    radial-gradient(ellipse at 50% 46%, transparent 62%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Optional overlay slot for children. Pointer-events stay off by default so the
+   canvas region can never block anything; opt in per element if needed. */
+.robot-scroll__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Loading progress: bottom-centre, away from the bottom-right chat/WhatsApp buttons. */
+.robot-scroll__loader {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  z-index: 2;
+  transform: translateX(-50%);
+  width: min(60vw, 220px);
+  text-align: center;
+  pointer-events: none;
+  font: 500 0.6875rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.robot-scroll__loader-track {
+  margin-top: 0.6rem;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.robot-scroll__loader-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--gold, #d4a84b);
+  transform-origin: left center;
+  transform: scaleX(var(--rs-progress, 0));
+  transition: transform 0.25s ease-out;
+}
+
+/* prefers-reduced-motion: static image, normal document flow, no sticky pinning. */
+.robot-scroll--static {
+  height: auto;
+}
+
+.robot-scroll--static .robot-scroll__stage {
+  position: relative;
+  height: clamp(320px, 62vw, 85svh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-scroll__poster,
+  .robot-scroll__static-img,
+  .robot-scroll__loader-fill {
+    transition: none;
+  }
+}
