@@ -161,7 +161,7 @@ export function RobotScrollAnimation({
         safeTop: topInset,
         // Desktop: gently zoom into the robot to reduce empty frame margins.
         // Mobile keeps the existing fit because its portrait crop is already tuned.
-        maxWideZoom: mobile ? 1 : 1.35,
+        maxWideZoom: mobile ? 1 : 1.55,
       });
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
