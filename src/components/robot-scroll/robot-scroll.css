@@ -12,7 +12,7 @@
   position: relative;
   width: 100%;
   max-width: 100%;
-  background: #04090a;
+  background: transparent;
   /* clip any sub-pixel overflow without creating a scroll container
      (overflow: clip does not break position: sticky on the stage) */
   overflow: clip;
@@ -27,7 +27,7 @@
   overflow: hidden;
   isolation: isolate;
   z-index: 0;
-  background: #04090a;
+  background: transparent;
 }
 
 .robot-scroll__canvas,
@@ -45,6 +45,9 @@
 .robot-scroll__canvas {
   display: block;
   z-index: 1;
+  /* The source frames have a dark opaque backdrop; screen blending lets the
+     existing hero artwork remain visible while the bright robot sits above it. */
+  mix-blend-mode: screen;
 }
 
 /* Poster: initial loading image and error fallback, shown behind the canvas. */
@@ -56,6 +59,7 @@
   box-sizing: border-box;
   z-index: 0;
   transition: opacity 0.45s ease;
+  mix-blend-mode: screen;
 }
 
 .robot-scroll__poster[data-hidden="true"] {
