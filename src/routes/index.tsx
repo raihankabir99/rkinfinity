@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, SectionHeader } from "@/components/PageShell";
+import { Footer } from "@/components/Footer";
 import { TypingText } from "@/components/TypingText";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { RobotScrollAnimation } from "@/components/RobotScrollAnimation";
@@ -47,7 +48,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <PageShell>
+    <PageShell hideFooter>
       {/* HERO */}
       <section className="relative min-h-[100svh] overflow-hidden">
         {/* New Golden Circuit Background */}
@@ -447,6 +448,7 @@ function Home() {
           </div>
         </ScrollReveal>
       </section>
+        <Footer />
       </RobotScrollAnimation>
     </PageShell>
   );
