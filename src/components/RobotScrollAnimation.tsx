@@ -159,7 +159,9 @@ export function RobotScrollAnimation({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const rect = computeDrawRect(cssW, cssH, img.naturalWidth, img.naturalHeight, {
         safeTop: topInset,
-        maxWideZoom: 1,
+        // Desktop: gently zoom into the robot to reduce empty frame margins.
+        // Mobile keeps the existing fit because its portrait crop is already tuned.
+        maxWideZoom: mobile ? 1 : 1.12,
       });
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
