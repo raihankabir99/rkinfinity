@@ -21,7 +21,7 @@
 /* Flow mode pins the transparent robot behind the normal scrolling page. */
 .robot-scroll--flow {
   height: auto !important;
-  padding-bottom: 100svh; /* keep the final frame visible as the site footer scrolls */
+  /* The wrapper includes the real footer, so the sticky stage remains active to its end. */
 }
 
 .robot-scroll--flow .robot-scroll__stage {
