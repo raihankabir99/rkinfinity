@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, SectionHeader } from "@/components/PageShell";
 import { TypingText } from "@/components/TypingText";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { RobotScrollAnimation } from "@/components/RobotScrollAnimation";
 import {
   ArrowRight,
   Sparkles,
@@ -133,6 +134,18 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* CINEMATIC ROBOT SCROLL EXPERIENCE */}
+      <RobotScrollAnimation
+        frameCount={90}
+        basePath="/robot-frames"
+        sectionHeight="260vh"
+        mobileSectionHeight="190vh"
+        safeTop={112}
+        mobileSafeTop={88}
+        reducedMotionFrame={75}
+        ariaLabel="RKInfinity cinematic robot animation controlled by scrolling"
+      />
 
       {/* FEATURES */}
       <section id="services" className="mx-auto max-w-7xl px-4 py-24">
