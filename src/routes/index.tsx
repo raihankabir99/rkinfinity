@@ -59,7 +59,7 @@ function Home() {
         reducedMotionFrame={75}
         ariaLabel="RKInfinity cinematic robot animation controlled by scrolling"
       >
-      <section className="relative h-full min-h-[100svh] overflow-hidden">
+      <section className="pointer-events-auto relative h-full min-h-[100svh] overflow-hidden">
         {/* New Golden Circuit Background */}
         <div
           aria-hidden="true"
