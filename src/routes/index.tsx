@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, SectionHeader } from "@/components/PageShell";
+import { Footer } from "@/components/Footer";
 import { TypingText } from "@/components/TypingText";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { RobotScrollAnimation } from "@/components/RobotScrollAnimation";
 import {
   ArrowRight,
   Sparkles,
@@ -46,9 +48,9 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <PageShell>
+    <PageShell hideFooter>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative min-h-[100svh] overflow-hidden">
         {/* New Golden Circuit Background */}
         <div
           aria-hidden="true"
@@ -134,6 +136,18 @@ function Home() {
         </div>
       </section>
 
+      {/* FULL-PAGE ROBOT SCROLL EXPERIENCE — starts after hero and stays behind page content */}
+      <RobotScrollAnimation
+        frameCount={90}
+        basePath="/robot-frames"
+        flowContent
+        sectionHeight="auto"
+        safeTop={112}
+        mobileSafeTop={88}
+        reducedMotionFrame={75}
+        smoothing={0.16}
+        ariaLabel="RKInfinity robot animation controlled by scrolling through the full homepage"
+      >
       {/* FEATURES */}
       <section id="services" className="mx-auto max-w-7xl px-4 py-24">
         <ScrollReveal>
@@ -434,6 +448,8 @@ function Home() {
           </div>
         </ScrollReveal>
       </section>
+        <Footer />
+      </RobotScrollAnimation>
     </PageShell>
   );
 }

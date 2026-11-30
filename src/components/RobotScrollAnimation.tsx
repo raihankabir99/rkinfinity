@@ -35,6 +35,8 @@ export interface RobotScrollAnimationProps {
   mobileFrameStep?: number;
   ariaLabel?: string;
   className?: string;
+  /** Render children in normal document flow while the animation stays pinned behind them. */
+  flowContent?: boolean;
   /** Optional overlay content (pointer-events are off unless you enable them). */
   children?: ReactNode;
 }
@@ -59,6 +61,7 @@ export function RobotScrollAnimation({
   reducedMotionFrame = 75,
   smoothing = 0.2,
   mobileFrameStep = 1,
+  flowContent = false,
   ariaLabel = DEFAULT_LABEL,
   className,
   children,
@@ -101,7 +104,7 @@ export function RobotScrollAnimation({
     const stage = stageRef.current;
     const canvas = canvasRef.current;
     if (!section || !stage || !canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) {
       setStatus("error");
       return;
@@ -153,11 +156,12 @@ export function RobotScrollAnimation({
     const draw = (idx: number) => {
       const img = images[idx];
       if (!img) return;
-      ctx.fillStyle = "#04090a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       const rect = computeDrawRect(cssW, cssH, img.naturalWidth, img.naturalHeight, {
         safeTop: topInset,
-        maxWideZoom: 1,
+        // Desktop: gently zoom into the robot to reduce empty frame margins.
+        // Mobile keeps the existing fit because its portrait crop is already tuned.
+        maxWideZoom: mobile ? 1 : 1.55,
       });
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
@@ -351,7 +355,7 @@ export function RobotScrollAnimation({
   if (reduced) {
     const idx = clamp(reducedMotionFrame - 1, 0, frameCount - 1);
     return (
-      <section className={cls} style={styleVars} aria-label={ariaLabel}>
+      <section className={`${cls} ${flowContent ? "robot-scroll--flow" : ""}`} style={styleVars} aria-label={ariaLabel}>
         <div className="robot-scroll__stage">
           <img
             className="robot-scroll__static-img"
@@ -365,8 +369,9 @@ export function RobotScrollAnimation({
             }}
           />
           <div className="robot-scroll__vignette" aria-hidden="true" />
-          {children ? <div className="robot-scroll__content">{children}</div> : null}
+          {!flowContent && children ? <div className="robot-scroll__content">{children}</div> : null}
         </div>
+        {flowContent && children ? <div className="robot-scroll__flow-content">{children}</div> : null}
       </section>
     );
   }
@@ -377,8 +382,8 @@ export function RobotScrollAnimation({
   return (
     <section
       ref={sectionRef}
-      className={cls}
-      style={{ ...styleVars, height }}
+      className={`${cls} ${flowContent ? "robot-scroll--flow" : ""}`}
+      style={{ ...styleVars, ...(flowContent ? {} : { height }) }}
       aria-label={ariaLabel}
       data-robot-scroll-status={status}
     >
@@ -394,7 +399,7 @@ export function RobotScrollAnimation({
         />
         <canvas ref={canvasRef} className="robot-scroll__canvas" role="img" aria-label={ariaLabel} />
         <div className="robot-scroll__vignette" aria-hidden="true" />
-        {children ? <div className="robot-scroll__content">{children}</div> : null}
+        {!flowContent && children ? <div className="robot-scroll__content">{children}</div> : null}
         {showLoader ? (
           <div
             className="robot-scroll__loader"
@@ -412,6 +417,7 @@ export function RobotScrollAnimation({
           </div>
         ) : null}
       </div>
+      {flowContent && children ? <div className="robot-scroll__flow-content">{children}</div> : null}
     </section>
   );
 }

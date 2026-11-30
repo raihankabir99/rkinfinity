@@ -12,10 +12,25 @@
   position: relative;
   width: 100%;
   max-width: 100%;
-  background: #04090a;
+  background: transparent;
   /* clip any sub-pixel overflow without creating a scroll container
      (overflow: clip does not break position: sticky on the stage) */
   overflow: clip;
+}
+
+/* Flow mode pins the transparent robot behind the normal scrolling page. */
+.robot-scroll--flow {
+  height: auto !important;
+  /* The wrapper includes the real footer, so the sticky stage remains active to its end. */
+}
+
+.robot-scroll--flow .robot-scroll__stage {
+  margin-bottom: -100svh;
+}
+
+.robot-scroll__flow-content {
+  position: relative;
+  z-index: 1;
 }
 
 .robot-scroll__stage {
@@ -27,7 +42,7 @@
   overflow: hidden;
   isolation: isolate;
   z-index: 0;
-  background: #04090a;
+  background: transparent;
 }
 
 .robot-scroll__canvas,
@@ -45,6 +60,9 @@
 .robot-scroll__canvas {
   display: block;
   z-index: 1;
+  /* The source frames have a dark opaque backdrop; screen blending lets the
+     existing hero artwork remain visible while the bright robot sits above it. */
+  mix-blend-mode: screen;
 }
 
 /* Poster: initial loading image and error fallback, shown behind the canvas. */
@@ -56,6 +74,7 @@
   box-sizing: border-box;
   z-index: 0;
   transition: opacity 0.45s ease;
+  mix-blend-mode: screen;
 }
 
 .robot-scroll__poster[data-hidden="true"] {
@@ -70,23 +89,23 @@
   background:
     linear-gradient(
       to bottom,
-      #04090a 0,
-      #04090a var(--rs-img-top, 0px),
-      transparent calc(var(--rs-img-top, 0px) + var(--rs-fade-y, 0px)),
-      transparent calc(var(--rs-img-bottom, 100%) - var(--rs-fade-y, 0px)),
-      #04090a var(--rs-img-bottom, 100%),
-      #04090a 100%
+      transparent 0,
+      transparent var(--rs-img-top, 0px),
+      rgba(0, 0, 0, 0.08) calc(var(--rs-img-top, 0px) + var(--rs-fade-y, 0px)),
+      rgba(0, 0, 0, 0.08) calc(var(--rs-img-bottom, 100%) - var(--rs-fade-y, 0px)),
+      transparent var(--rs-img-bottom, 100%),
+      transparent 100%
     ),
     linear-gradient(
       to right,
-      #04090a 0,
-      #04090a max(0px, var(--rs-img-left, 0px)),
-      transparent calc(max(0px, var(--rs-img-left, 0px)) + var(--rs-fade-x, 0px)),
-      transparent calc(min(100%, var(--rs-img-right, 100%)) - var(--rs-fade-x, 0px)),
-      #04090a min(100%, var(--rs-img-right, 100%)),
-      #04090a 100%
+      transparent 0,
+      transparent max(0px, var(--rs-img-left, 0px)),
+      rgba(0, 0, 0, 0.08) calc(max(0px, var(--rs-img-left, 0px)) + var(--rs-fade-x, 0px)),
+      rgba(0, 0, 0, 0.08) calc(min(100%, var(--rs-img-right, 100%)) - var(--rs-fade-x, 0px)),
+      transparent min(100%, var(--rs-img-right, 100%)),
+      transparent 100%
     ),
-    radial-gradient(ellipse at 50% 46%, transparent 62%, rgba(0, 0, 0, 0.45) 100%);
+    radial-gradient(ellipse at 50% 46%, transparent 62%, rgba(0, 0, 0, 0.12) 100%);
 }
 
 /* Optional overlay slot for children. Pointer-events stay off by default so the
@@ -94,7 +113,7 @@
 .robot-scroll__content {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: auto;
   pointer-events: none;
 }
 
